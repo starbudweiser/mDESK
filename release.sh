@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-TOOLS="/Volumes/SKYRIM/TOOLS/MAC/_tools"
+TOOLS="/Volumes/OWC 6To/TAF/DEV/_TOOLS"
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)"
 TAG="v$VERSION"
 DIST="$PWD/dist"

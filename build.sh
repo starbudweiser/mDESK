@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-SIGN_TOOL="/Volumes/SKYRIM/TOOLS/MAC/_tools/sign_app.sh"
+SIGN_TOOL="/Volumes/OWC 6To/TAF/DEV/_TOOLS/sign_app.sh"
 APP="build/mDESK.app"
 FLAGS=()
 [ "${SELFTEST:-0}" = "1" ] && FLAGS=(-Xswiftc -DMDESK_SELFTEST)
