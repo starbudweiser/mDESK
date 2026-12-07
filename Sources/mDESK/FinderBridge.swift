@@ -43,16 +43,10 @@ final class FinderBridge {
     /// Au-delà, les positions d'icônes d'une fenêtre Finder ne sont pas mémorisées (lenteur).
     static let maxIconsPerWindow = 500
 
-    private let script: NSAppleScript
+    /// Les scripts tournent dans un processus auxiliaire (voir FinderScriptHost.swift) : mDESK ne charge jamais AppleScript.
+    private let client = FinderScriptClient()
 
-    init() throws {
-        guard let s = NSAppleScript(source: Self.source) else { throw BridgeError.scriptCompile(L("bridge.creation")) }
-        var error: NSDictionary?
-        guard s.compileAndReturnError(&error) else {
-            throw BridgeError.scriptCompile((error?[NSAppleScript.errorMessage] as? String) ?? L("bridge.unknown"))
-        }
-        script = s
-    }
+    init() throws {}
 
     // MARK: Bureau
 
@@ -151,26 +145,12 @@ final class FinderBridge {
     private func call(_ handler: String, _ args: NSAppleEventDescriptor...) throws -> NSAppleEventDescriptor {
         let params = NSAppleEventDescriptor.list()
         for arg in args { params.insert(arg, at: 0) } // 0 = ajout en fin de liste
-        let event = NSAppleEventDescriptor(eventClass: AEEventClass(kASAppleScriptSuite),
-                                           eventID: AEEventID(kASSubroutineEvent),
-                                           targetDescriptor: .currentProcess(),
-                                           returnID: AEReturnID(kAutoGenerateReturnID),
-                                           transactionID: AETransactionID(kAnyTransactionID))
-        event.setDescriptor(NSAppleEventDescriptor(string: handler.lowercased()), forKeyword: AEKeyword(keyASSubroutineName))
-        event.setDescriptor(params, forKeyword: AEKeyword(keyDirectObject))
-        var error: NSDictionary?
-        let result: NSAppleEventDescriptor? = script.executeAppleEvent(event, error: &error)
-        if let error {
-            throw BridgeError.script(code: (error[NSAppleScript.errorNumber] as? Int) ?? 0,
-                                     message: (error[NSAppleScript.errorMessage] as? String) ?? L("bridge.unknown"))
-        }
-        guard let result else { throw BridgeError.unexpectedResult(handler) }
-        return result
+        return try client.call(handler, params)
     }
 
     // MARK: Source AppleScript
 
-    private static let source = """
+    static let source = """
     on readDesktop()
         tell application "Finder"
             set theNames to name of every item of desktop

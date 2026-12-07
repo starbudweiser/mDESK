@@ -22,6 +22,30 @@ enum SelfTest {
         case "status":
             print("accessibilite=\(WindowBridge.isTrusted)")
             print("ecrans=\(Displays.current().count) arrangements=\(store.data.arrangements.count)")
+        case "readtest":
+            // Lecture seule par l'auxiliaire des scripts Finder : Bureau, style, fenêtres ; mémoire de mDESK avant / après.
+            func footprint() -> UInt64 {
+                var info = task_vm_info_data_t()
+                var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<integer_t>.size)
+                _ = withUnsafeMutablePointer(to: &info) { $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count) } }
+                return info.phys_footprint / 1_048_576
+            }
+            print("mémoire avant : \(footprint()) Mo")
+            do {
+                let bridge = try FinderBridge()
+                let displays = Displays.current()
+                for run in 1...2 {
+                    let t = Date()
+                    let icons = try bridge.readDesktop(displays: displays)
+                    print("lecture Bureau \(run) : \(icons.count) icônes en \(Int(Date().timeIntervalSince(t) * 1000)) ms")
+                }
+                let style = try bridge.readDesktopStyle()
+                print("style : icônes \(style.iconSize), texte \(style.textSize)")
+                print("fenêtres Finder : \(try bridge.readFinderWindows().count)")
+            } catch {
+                print("ÉCHEC : \(error.localizedDescription)")
+            }
+            print("mémoire après : \(footprint()) Mo")
         case "request-accessibility":
             WindowBridge.requestTrust()
         case "memorize":

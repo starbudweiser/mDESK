@@ -5,6 +5,8 @@ import ServiceManagement
 enum mDESKMain {
     @MainActor
     static func main() {
+        // Auxiliaire des scripts Finder (lancé par mDESK lui-même) : aucune interface, il répond puis s'arrête.
+        if FinderScriptHelper.runIfRequested(CommandLine.arguments) { return }
         #if MDESK_SELFTEST
         if SelfTest.runIfRequested(CommandLine.arguments) { return }
         #endif
