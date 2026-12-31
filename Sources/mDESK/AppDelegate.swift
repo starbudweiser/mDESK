@@ -118,8 +118,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // MARK: Menu
 
     @objc private func statusItemClicked() {
-        guard let button = statusItem?.button else { return }
-        menu.popUp(positioning: nil, at: NSPoint(x: 0, y: button.isFlipped ? button.bounds.maxY + 4 : -4), in: button)
+        menuNeedsUpdate(menu)   // contenu et largeur à jour avant de placer le menu
+        statusItem?.socleShow(menu)
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
