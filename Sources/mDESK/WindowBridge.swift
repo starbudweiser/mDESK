@@ -2,16 +2,10 @@ import AppKit
 import ApplicationServices
 import mDESKCore
 
-/// Capture et restauration des fenêtres d'applications via l'API Accessibilité.
+/// Capture et restauration des fenêtres d'applications via l'API d'accessibilité (accès complet au Mac : SystemAccess.swift).
 @MainActor
 enum WindowBridge {
-    static var isTrusted: Bool { AXIsProcessTrusted() }
-
-    /// Affiche la demande système d'accès Accessibilité (sans effet si déjà accordé).
-    static func requestTrust() {
-        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
-        _ = AXIsProcessTrustedWithOptions(options)
-    }
+    static var isTrusted: Bool { SystemAccess.isFull }
 
     struct LiveWindow {
         let element: AXUIElement

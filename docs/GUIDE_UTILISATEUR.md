@@ -17,9 +17,20 @@ macOS demande deux autorisations au premier usage :
 | Autorisation | À quoi elle sert |
 | --- | --- |
 | Automatisation (Finder) | lire et placer les icônes et les fenêtres du Finder |
-| Accessibilité | lire et déplacer les fenêtres des autres applications |
+| Contrôle du Mac | lire et déplacer les fenêtres des autres applications |
 
-Tant que l'accès Accessibilité manque, le menu propose « Autoriser l'accès Accessibilité… ».
+Tant que la seconde manque, le menu propose « Autoriser le contrôle du Mac… ».
+
+### Autoriser le contrôle du Mac
+
+Avec macOS 27.3 ou plus récent, un petit panneau affiche les étapes. Cliquez sur « Ouvrir Réglages Système » : le volet « Ignorer les protections du système et des apps » s'ouvre et le panneau reste à côté.
+
+1. Cliquez sur +, puis sur mDESK sous « Demande récente ».
+2. Choisissez « Ignorer les protections système ». « Choisir des apps » ne suffit pas : mDESK déplace les fenêtres de toutes les applis.
+3. Validez chaque avertissement rouge, puis cliquez sur « Permettre d'ignorer les protections du système et des apps ».
+4. Entrez votre mot de passe si macOS le demande.
+
+Avant macOS 27.3, activez mDESK dans Réglages Système > Confidentialité et sécurité > Accessibilité. Une autorisation donnée avant la mise à jour vers macOS 27.3 reste valable.
 
 ## Le menu
 
@@ -68,7 +79,7 @@ mDESK cherche une nouvelle version une fois par jour sur GitHub. Avant de l'inst
 | Message ou symptôme | Que faire |
 | --- | --- |
 | mDESK n'est pas autorisé à piloter le Finder | Réglages Système, Confidentialité et sécurité, Automatisation |
-| Accès Accessibilité non accordé | menu « Autoriser l'accès Accessibilité… » |
+| Contrôle du Mac non autorisé | menu « Autoriser le contrôle du Mac… » |
 | Une fenêtre refuse d'être déplacée | son nom figure dans le message ; l'application impose sa position |
 | Lecture seule : données non chargées | le fichier vient d'une version plus récente ou n'a pas pu être lu ; il n'est pas écrasé |
 

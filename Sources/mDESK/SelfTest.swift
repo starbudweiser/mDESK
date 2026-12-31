@@ -9,6 +9,7 @@ enum SelfTest {
     static func runIfRequested(_ arguments: [String]) -> Bool {
         guard arguments.count >= 4, arguments[1] == "--selftest" else { return false }
         NSApplication.shared.setActivationPolicy(.accessory) // comme l'app réelle
+        SystemAccess.setUp(lang: { Bundle.main.preferredLocalizations.first ?? "en" }, why: [L("access.why")])
         let store = ArrangementStore(directory: URL(fileURLWithPath: arguments[2], isDirectory: true))
         do {
             try store.load()
@@ -20,7 +21,7 @@ enum SelfTest {
 
         switch arguments[3] {
         case "status":
-            print("accessibilite=\(WindowBridge.isTrusted)")
+            print("accessibilite=\(WindowBridge.isTrusted) etat=\(SystemAccess.state) textes=\(SystemAccess.problems())")
             print("ecrans=\(Displays.current().count) arrangements=\(store.data.arrangements.count)")
         case "readtest":
             // Lecture seule par l'auxiliaire des scripts Finder : Bureau, style, fenêtres ; mémoire de mDESK avant / après.
@@ -47,7 +48,8 @@ enum SelfTest {
             }
             print("mémoire après : \(footprint()) Mo")
         case "request-accessibility":
-            WindowBridge.requestTrust()
+            SystemAccess.request()
+            RunLoop.main.run(until: Date().addingTimeInterval(arguments.count > 4 ? Double(arguments[4]) ?? 2 : 2))
         case "memorize":
             let id = controller.activeArrangement?.id
             let (parts, app) = parse(arguments.count > 4 ? arguments[4] : "all")

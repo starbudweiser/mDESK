@@ -20,7 +20,8 @@
 "menu.arrangements" = "Arreglos";
 "menu.autoRestore" = "Restauración automática";
 "menu.login" = "Abrir al iniciar sesión";
-"menu.allowAccessibility" = "Permitir el acceso de Accesibilidad…";
+"menu.allowAccess" = "Permitir el control del Mac…";
+"access.why" = "mDESK lo usa para leer la posición de las ventanas y volver a colocarlas.";
 "menu.openData" = "Abrir la carpeta de datos";
 "menu.quit" = "Salir de mDESK";
 "menu.autoUpdate" = "Instalar las actualizaciones automáticamente";
@@ -96,7 +97,7 @@
 "ctl.appsCount" = "%ld ventanas de apps";
 "ctl.errDesktop" = "Escritorio: %@";
 "ctl.errFinderWindows" = "Ventanas del Finder: %@";
-"ctl.errAppsTrust" = "Ventanas de aplicaciones: acceso de Accesibilidad no concedido.";
+"ctl.errAppsTrust" = "Ventanas de aplicaciones: control del Mac no permitido.";
 "ctl.nothingSaved" = "No se ha guardado nada.";
 "ctl.memorizeFailed" = "Memorización fallida";
 "ctl.errSave" = "Guardado: %@";

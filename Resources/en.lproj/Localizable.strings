@@ -20,7 +20,8 @@
 "menu.arrangements" = "Arrangements";
 "menu.autoRestore" = "Automatic restore";
 "menu.login" = "Open at login";
-"menu.allowAccessibility" = "Allow Accessibility access…";
+"menu.allowAccess" = "Allow control of the Mac…";
+"access.why" = "mDESK uses it to read window positions and put windows back.";
 "menu.openData" = "Open the data folder";
 "menu.quit" = "Quit mDESK";
 "menu.autoUpdate" = "Install updates automatically";
@@ -96,7 +97,7 @@
 "ctl.appsCount" = "%ld app windows";
 "ctl.errDesktop" = "Desktop: %@";
 "ctl.errFinderWindows" = "Finder windows: %@";
-"ctl.errAppsTrust" = "App windows: Accessibility access not granted.";
+"ctl.errAppsTrust" = "App windows: control of the Mac not allowed.";
 "ctl.nothingSaved" = "Nothing was saved.";
 "ctl.memorizeFailed" = "Save failed";
 "ctl.errSave" = "Saving: %@";

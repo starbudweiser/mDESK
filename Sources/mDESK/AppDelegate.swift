@@ -32,6 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // MARK: Cycle de vie
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        SystemAccess.setUp(lang: { Bundle.main.preferredLocalizations.first ?? "en" }, why: [L("access.why")])
         var directory = Self.dataDirectory()
         #if MDESK_SELFTEST
         if let dataDirectoryOverride { directory = dataDirectoryOverride }
@@ -183,7 +184,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         menu.addItem(ClosureMenuItem(L("menu.checkUpdates")) { Task { await Updater.shared.check(manual: true) } })
         if !WindowBridge.isTrusted {
-            menu.addItem(ClosureMenuItem(L("menu.allowAccessibility")) { [weak self] in self?.openAccessibility() })
+            menu.addItem(ClosureMenuItem(L("menu.allowAccess")) { SystemAccess.request(opensPane: true) })
         }
         menu.addItem(ClosureMenuItem(L("menu.openData")) { [weak self] in
             guard let dir = self?.controller?.store.directory else { return }
@@ -315,13 +316,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func restore(_ id: UUID, parts: Parts = .all, onlyApp: String? = nil) {
         guard let c = controller, let a = c.store.arrangement(id: id) else { return }
-        if parts.contains(.appWindows), !WindowBridge.isTrusted { WindowBridge.requestTrust() }
+        if parts.contains(.appWindows), !WindowBridge.isTrusted { SystemAccess.ask() }
         present(c.restore(a, parts: parts, onlyApp: onlyApp), title: L("dialog.incompleteRestore"))
     }
 
     private func memorize(into id: UUID?, purge: Bool, newName: String? = nil, parts: Parts = .all, onlyApp: String? = nil) {
         guard let c = controller else { return }
-        if parts.contains(.appWindows), !WindowBridge.isTrusted { WindowBridge.requestTrust() }
+        if parts.contains(.appWindows), !WindowBridge.isTrusted { SystemAccess.ask() }
         present(c.memorize(arrangementID: id, newName: newName, purgeMissing: purge, parts: parts, onlyApp: onlyApp),
                 title: L("dialog.incompleteMemorize"))
     }
@@ -365,13 +366,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
         } catch {
             showAlert(L("dialog.loginFailed"), error.localizedDescription)
-        }
-    }
-
-    private func openAccessibility() {
-        WindowBridge.requestTrust()
-        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
-            NSWorkspace.shared.open(url)
         }
     }
 

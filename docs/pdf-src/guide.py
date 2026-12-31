@@ -15,9 +15,9 @@ d.add(title(("Installation", "Installation"), ("Premiers pas", "Getting started"
              ("Accordez les autorisations quand macOS les demande.", "Grant the permissions when macOS asks.")]) +
       table((["Autorisation", "À quoi elle sert"], ["Permission", "What it is for"]),
             [(["Automatisation (Finder)", "lire et placer les icônes et les fenêtres du Finder"], ["Automation (Finder)", "read and place icons and Finder windows"]),
-             (["Accessibilité", "lire et déplacer les fenêtres des autres applications"], ["Accessibility", "read and move other applications' windows"])]) +
-      note(("Tant que l'accès Accessibilité manque, le menu propose « Autoriser l'accès Accessibilité… ». Les deux autorisations se règlent dans Réglages Système, Confidentialité et sécurité.",
-            "While Accessibility access is missing, the menu offers “Allow Accessibility access…”. Both permissions are in System Settings, Privacy & Security.")),
+             (["Contrôle du Mac", "lire et déplacer les fenêtres des autres applications"], ["Control of the Mac", "read and move other applications' windows"])]) +
+      note(("Tant que le contrôle du Mac manque, le menu propose « Autoriser le contrôle du Mac… », qui donne les étapes. Les deux autorisations se règlent dans Réglages Système, Confidentialité et sécurité.",
+            "While control of the Mac is missing, the menu offers “Allow control of the Mac…”, which gives the steps. Both permissions are in System Settings, Privacy & Security.")),
       ("Installation", "Installation"))
 
 # 2 ------------------------------------------------------------------------------------------------------------------------------
@@ -104,7 +104,7 @@ d.chapter("7", ("Données et dépannage", "Data and troubleshooting"))
 d.add(title(("Dépannage", "Troubleshooting"), ("Quand quelque chose ne bouge pas", "When something does not move")) +
       table((["Message ou symptôme", "Que faire"], ["Message or symptom", "What to do"]),
             [(["mDESK n'est pas autorisé à piloter le Finder", "Réglages Système, Confidentialité et sécurité, Automatisation"], ["mDESK is not allowed to control the Finder", "System Settings, Privacy & Security, Automation"]),
-             (["Accès Accessibilité non accordé", "menu « Autoriser l'accès Accessibilité… »"], ["Accessibility access not granted", "menu “Allow Accessibility access…”"]),
+             (["Contrôle du Mac non autorisé", "menu « Autoriser le contrôle du Mac… »"], ["Control of the Mac not allowed", "menu “Allow control of the Mac…”"]),
              (["Une fenêtre refuse d'être déplacée", "son nom figure dans le message, l'application impose sa position"], ["A window refuses to move", "the message names it; the application keeps its own position"]),
              (["Lecture seule : données non chargées", "le fichier vient d'une version plus récente ou n'a pas pu être lu ; il n'est pas écrasé"], ["Read-only: data not loaded", "the file comes from a newer version or could not be read; it is not overwritten"])]) +
       text(["Les données sont dans <code>~/Library/Application Support/mDESK/arrangements.json</code> (« Ouvrir le dossier des données »). Un fichier illisible est mis de côté sous un autre nom et un nouveau est créé."],

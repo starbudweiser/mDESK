@@ -16,7 +16,8 @@ Références :
 - `Sources/mDESKCore` : logique pure sans AppKit (modèles, géométrie, fusion, sélection, persistance JSON). **Toute logique testable va ici.**
 - `Sources/mDESK` : app AppKit (`LSUIElement`)
   - `FinderBridge` : AppleScript (NSAppleScript, thread principal) ; les données passent en paramètres de gestionnaires, jamais concaténées dans le source.
-  - `WindowBridge` : API Accessibilité (AXUIElement) pour les fenêtres d'apps (le Finder est exclu, géré par AppleScript).
+  - `SystemAccess` : autorisation de contrôler le Mac (module commun de `DEV/_TOOLS/shared`, volet de macOS 27.3, marche à suivre).
+  - `WindowBridge` : API d'accessibilité (AXUIElement) pour les fenêtres d'apps (le Finder est exclu, géré par AppleScript).
   - `IconHider` : masquage par fenêtres de fond d'écran au niveau `desktopIconWindow + 1` (aucun réglage Finder modifié).
   - `Controller` : mémoriser / restaurer / restauration automatique (temporisée).
   - `AppDelegate` : menu de barre de menus, événements (écrans, réveil, déverrouillage), ouverture à la connexion (SMAppService).

@@ -36,8 +36,8 @@ d.add(title(("Fonctionnement", "How it works"), ("En quatre étapes", "In four s
              ("<b>Mémoriser.</b> Dans le menu, choisissez « Tout mémoriser ».", "<b>Save.</b> In the menu, choose “Save everything”."),
              ("<b>Travailler.</b> Branchez, débranchez, déplacez.", "<b>Work.</b> Plug, unplug and move things around."),
              ("<b>Restaurer.</b> « Tout restaurer » remet la disposition de l'arrangement actif.", "<b>Restore.</b> “Restore everything” brings back the active arrangement.")]) +
-      note(("Au premier usage, macOS demande deux autorisations : Automatisation, pour piloter le Finder, et Accessibilité, pour déplacer les fenêtres.",
-            "On first use macOS asks for two permissions: Automation, to control the Finder, and Accessibility, to move windows.")),
+      note(("Au premier usage, macOS demande deux autorisations : Automatisation, pour piloter le Finder, et contrôle du Mac, pour déplacer les fenêtres.",
+            "On first use macOS asks for two permissions: Automation, to control the Finder, and control of the Mac, to move windows.")),
       ("Fonctionnement", "How it works"))
 
 d.add(title(("Menu", "Menu"), ("Tout au même endroit", "Everything in one place")) +

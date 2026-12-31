@@ -23,7 +23,8 @@ T = [
 ("menu.arrangements", "Arrangements", "Arrangements", "Arreglos", "Disposizioni"),
 ("menu.autoRestore", "Restauration automatique", "Automatic restore", "Restauración automática", "Ripristino automatico"),
 ("menu.login", "Ouvrir à l'ouverture de session", "Open at login", "Abrir al iniciar sesión", "Apri all'avvio della sessione"),
-("menu.allowAccessibility", "Autoriser l'accès Accessibilité…", "Allow Accessibility access…", "Permitir el acceso de Accesibilidad…", "Consenti l'accesso Accessibilità…"),
+("menu.allowAccess", "Autoriser le contrôle du Mac…", "Allow control of the Mac…", "Permitir el control del Mac…", "Consenti il controllo del Mac…"),
+("access.why", "mDESK s'en sert pour lire la position des fenêtres et les remettre en place.", "mDESK uses it to read window positions and put windows back.", "mDESK lo usa para leer la posición de las ventanas y volver a colocarlas.", "mDESK lo usa per leggere la posizione delle finestre e rimetterle a posto."),
 ("menu.openData", "Ouvrir le dossier des données", "Open the data folder", "Abrir la carpeta de datos", "Apri la cartella dei dati"),
 ("menu.quit", "Quitter mDESK", "Quit mDESK", "Salir de mDESK", "Esci da mDESK"),
 # --- mise à jour
@@ -105,7 +106,7 @@ T = [
 ("ctl.appsCount", "%ld fenêtres d'apps", "%ld app windows", "%ld ventanas de apps", "%ld finestre di app"),
 ("ctl.errDesktop", "Bureau : %@", "Desktop: %@", "Escritorio: %@", "Scrivania: %@"),
 ("ctl.errFinderWindows", "Fenêtres Finder : %@", "Finder windows: %@", "Ventanas del Finder: %@", "Finestre del Finder: %@"),
-("ctl.errAppsTrust", "Fenêtres d'applications : accès Accessibilité non accordé.", "App windows: Accessibility access not granted.", "Ventanas de aplicaciones: acceso de Accesibilidad no concedido.", "Finestre delle applicazioni: accesso Accessibilità non concesso."),
+("ctl.errAppsTrust", "Fenêtres d'applications : contrôle du Mac non autorisé.", "App windows: control of the Mac not allowed.", "Ventanas de aplicaciones: control del Mac no permitido.", "Finestre delle applicazioni: controllo del Mac non consentito."),
 ("ctl.nothingSaved", "Rien n'a été enregistré.", "Nothing was saved.", "No se ha guardado nada.", "Non è stato salvato nulla."),
 ("ctl.memorizeFailed", "Mémorisation échouée", "Save failed", "Memorización fallida", "Memorizzazione non riuscita"),
 ("ctl.errSave", "Enregistrement : %@", "Saving: %@", "Guardado: %@", "Salvataggio: %@"),

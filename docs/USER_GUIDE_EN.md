@@ -17,9 +17,20 @@ macOS asks for two permissions on first use:
 | Permission | What it is for |
 | --- | --- |
 | Automation (Finder) | read and place icons and Finder windows |
-| Accessibility | read and move other applications' windows |
+| Control of the Mac | read and move other applications' windows |
 
-While Accessibility access is missing, the menu offers "Allow Accessibility access…".
+While the second one is missing, the menu offers "Allow control of the Mac…".
+
+### Allow control of the Mac
+
+On macOS 27.3 or later, a small panel shows the steps. Click "Open System Settings": the "System & App Protection Override" pane opens and the panel stays beside it.
+
+1. Click +, then mDESK under "Recently Requested".
+2. Choose "Override System Protections". "Choose Apps" is not enough: mDESK moves the windows of every app.
+3. Accept each red warning, then click "Allow System & App Protection Override".
+4. Enter your password if macOS asks for it.
+
+Before macOS 27.3, turn mDESK on in System Settings > Privacy & Security > Accessibility. A permission given before updating to macOS 27.3 stays valid.
 
 ## The menu
 
@@ -68,7 +79,7 @@ mDESK looks for a new version on GitHub once a day. Before installing it, it che
 | Message or symptom | What to do |
 | --- | --- |
 | mDESK is not allowed to control the Finder | System Settings, Privacy & Security, Automation |
-| Accessibility access not granted | menu "Allow Accessibility access…" |
+| Control of the Mac not allowed | menu "Allow control of the Mac…" |
 | A window refuses to move | the message names it; the application keeps its own position |
 | Read-only: data not loaded | the file comes from a newer version or could not be read; it is not overwritten |
 

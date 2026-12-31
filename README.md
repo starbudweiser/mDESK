@@ -31,7 +31,7 @@ mDESK is part of the **DESKTOP MAC TOOLKIT**, Starbudweiser's collection of macO
 
 ### Requirements
 
-macOS 14 or later. On first use macOS asks for two permissions: Automation (to control the Finder) and Accessibility (to move application windows).
+macOS 14 or later. On first use macOS asks for two permissions: Automation (to control the Finder) and control of the Mac (to move application windows). On macOS 27.3 or later, the second one is under System Settings › Privacy & Security › System & App Protection Override; mDESK shows the steps.
 
 ## Build
 
@@ -65,7 +65,7 @@ Appli de barre de menus pour macOS qui mémorise et restaure la place des élém
 - Fenêtres : position des fenêtres du Finder et des applis choisies.
 - Plusieurs dispositions, choisies d'après les écrans branchés ; rien d'automatique par défaut.
 - Mise à jour automatique : recherche quotidienne dans les releases GitHub, vérification de la signature Developer ID, installation automatique au choix (jamais pendant une restauration) ; commandes « Installer automatiquement les mises à jour » et « Rechercher les mises à jour… » dans le menu.
-- Au premier usage, macOS demande deux autorisations : Automatisation (Finder) et Accessibilité (déplacer les fenêtres).
+- Au premier usage, macOS demande deux autorisations : Automatisation (Finder) et contrôle du Mac (déplacer les fenêtres). Depuis macOS 27.3, la seconde se donne dans Réglages Système › Confidentialité et sécurité › Ignorer les protections du système et des apps ; mDESK affiche les étapes.
 
 Installation : téléchargez la [dernière version notarisée](https://github.com/starbudweiser/mDESK/releases/latest), décompressez-la et placez **mDESK.app** dans Applications (macOS 14 Sonoma ou plus récent).
 
